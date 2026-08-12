@@ -1,3 +1,112 @@
-<p>Meu blog tech</p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexa Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 
-<p>Vou compartilhar conhecimentos sobre tecnologia e programação</p
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">NEXA<span>STORE</span></div>
+
+        <div class="search">
+            <input type="text" id="searchInput" placeholder="Pesquisar produtos...">
+            <button onclick="searchProducts()">🔍</button>
+        </div>
+
+        <button class="cart-button" onclick="openCart()">
+            🛒 Carrinho
+            <span id="cartCount">0</span>
+        </button>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tag">TECNOLOGIA DO FUTURO</p>
+            <h1>Seu mundo.<br><span>Mais tecnológico.</span></h1>
+            <p>
+                Encontre eletrônicos, acessórios e novidades
+                para deixar sua rotina muito mais conectada.
+            </p>
+
+            <button class="hero-button" onclick="scrollToProducts()">
+                Comprar agora →
+            </button>
+        </div>
+
+        <div class="hero-icon">
+            🎧
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2>Explore por categoria</h2>
+
+        <div class="category-list">
+            <button onclick="filterProducts('todos')">Todos</button>
+            <button onclick="filterProducts('audio')">🎧 Áudio</button>
+            <button onclick="filterProducts('celular')">📱 Celulares</button>
+            <button onclick="filterProducts('acessorios')">⌨️ Acessórios</button>
+            <button onclick="filterProducts('gamer')">🎮 Gamer</button>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <div class="section-title">
+            <div>
+                <p>MAIS VENDIDOS</p>
+                <h2>Produtos em destaque</h2>
+            </div>
+        </div>
+
+        <div class="products" id="productsContainer"></div>
+    </section>
+
+</main>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<aside class="cart" id="cart">
+
+    <div class="cart-header">
+        <h2>Seu carrinho</h2>
+        <button onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+        <p class="empty">Seu carrinho está vazio.</p>
+    </div>
+
+    <div class="cart-footer">
+        <div class="total">
+            <span>Total:</span>
+            <strong id="cartTotal">R$ 0,00</strong>
+        </div>
+
+        <button class="checkout" onclick="checkout()">
+            Finalizar compra
+        </button>
+    </div>
+
+</aside>
+
+<div class="toast" id="toast">
+    Produto adicionado ao carrinho! 🛒
+</div>
+
+<footer>
+    <div class="logo">NEXA<span>STORE</span></div>
+    <p>© 2026 Nexa Store. Todos os direitos reservados.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
